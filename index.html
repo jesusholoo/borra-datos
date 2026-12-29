@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuera mis datos</title>
+<meta name="description" content="Pide a las empresas que borren tus datos o dejen de enviarte publicidad. Tú envías el correo. Gratis y sin registro. El progreso se guarda en tu navegador.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<meta name="referrer" content="no-referrer"><base target="_blank">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4fd7'/%3E%3Cpath d='M10 10l12 12M22 10L10 22' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#16181d,#f1f2f4);--soft:light-dark(#5b616c,#aab0bb);--line:light-dark(#dfe2e7,#353a43);--act:light-dark(#1d4fd7,#8fb0ff);--fill:light-dark(#1d4fd7,#2f60e6);--tint:light-dark(#f4f6fa,#1d2027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:auto;padding:clamp(32px,7vw,72px) 20px 64px;display:grid;gap:20px}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}h2{font-size:24px;line-height:1.2;margin:0}p{margin:0}a{color:var(--act)}
+.sm{font-size:15px;color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--fill);border-color:var(--fill);color:#fff}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--fill)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}label{display:grid;gap:5px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:640px;padding-top:8px}#app{scroll-margin-top:80px}#bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#bar i{height:5px;border-radius:9px;background:var(--line)}#bar i.on{background:var(--fill)}
+.scr{display:grid;gap:20px}h1{font-size:clamp(30px,6vw,42px);outline:0}.lead{font-size:19px}.stick{position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:1}.big{text-align:center;min-height:58px;font-size:19px;width:100%}.lnk{border:0;background:none;color:var(--act);padding:8px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:99px;font-weight:600;padding:10px 16px}.chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}.chips button[aria-pressed=false]{color:var(--soft)}
+.q{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}.q b{font-size:19px;overflow-wrap:anywhere}.q .sm{grid-column:1/-1}.yn button{min-width:72px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}details>div{display:grid;gap:14px;padding-bottom:20px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--tint);border-radius:10px;padding:18px}.fld{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}.fh{display:flex;justify-content:space-between;align-items:center;gap:12px}.fh b{font-size:19px}.fh button{background:var(--fill);border-color:var(--fill);color:#fff}.box{background:var(--tint);border-radius:14px;padding:20px;display:grid;gap:12px}
+@media(max-width:480px){.q{grid-template-columns:minmax(0,1fr)}}
+#nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}#nav button{padding:10px 14px}#nav #nr{margin-inline-start:auto}#nav [aria-current=page]{background:var(--tint);border-color:var(--ink)}
+.nw{display:none}#stp{font-size:15px;color:var(--soft)}
+@media(max-width:560px){.wd{display:none}.nw{display:inline}#nav{gap:5px;flex-wrap:nowrap}#nav button{font-size:14px;padding:10px 7px;flex:1 1 auto;white-space:nowrap}#nav #nr{margin:0}}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;text-align:start;justify-content:start;align-items:start;padding:22px 20px;border:2px solid var(--line);border-radius:16px;width:100%;line-height:1.35}.opt:hover{border-color:var(--fill)}.opt i{grid-row:span 3;width:40px;height:40px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;font-style:normal;font-size:19px}.opt b{font-size:21px}.opt span{font-weight:400;color:var(--soft);font-size:17px}.opt em{font-style:normal;color:var(--act)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:90vw}#toast.on{opacity:1}
+body{overflow-wrap:anywhere}#storage{border:2px solid currentColor;padding:12px} .batch{display:grid;gap:12px}
+</style>
+<main><nav id="nav" aria-label="Navegación"><button id="nb">← Atrás</button><button id="nh">Inicio</button><button id="ns">Mis solicitudes</button><button id="nr" aria-label="Empezar de nuevo"><span class="wd">Empezar de nuevo</span><span class="nw">Reiniciar</span></button></nav><div id="ask" class="box" role="alertdialog" aria-labelledby="askt" hidden></div><div id="bar" role="img"><i></i><i></i><i></i></div><p id="stp"></p><p id="storage" role="alert" hidden></p><div id="app" class="scr"></div>
+<details id="about"><summary class="sm">Privacidad y sobre esta web</summary><div class="sm"><p>Lo que escribes se guarda solo en este navegador. Esta web no tiene base de datos, cookies ni estadísticas propias, y no envía nada: los correos los envías tú. Si usas un ordenador compartido, al acabar pulsa «Empezar de nuevo» y borra todo.</p><p><a href="legal.html">Aviso legal y privacidad</a> · <a href="licencias.txt">Licencias</a></p><p>No es asesoramiento jurídico. Las direcciones pueden cambiar. De las que venden datos, no están comprobadas en su web las de Datacentric, SMSpubli, Nodo Norte y Zinkdirect. En las demás empresas verás de dónde sale cada correo.</p><p>Datos de <a href="https://github.com/datenanfragen/data">Datenanfragen</a> (CC0), <a href="https://github.com/gary23w/f-ck_data_brokers">f*ck_data_brokers</a> (© 2026 The fuck_data_brokers contributors) y <a href="https://github.com/686f6c61/DataBye">DataBye</a> (© 2026 686f6c61), con licencia MIT.</p></div></details><div class="row"><a class="btn" href="https://github.com/jesusholoo/borra-datos/issues/new">Avisar de un error</a><a class="btn" href="https://github.com/jesusholoo/borra-datos">Colaborar en GitHub</a></div><p class="sm">Los avisos son públicos: no pongas datos personales.</p></main><div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),enc=encodeURIComponent;
+const MAIL=/^[^\s@,;<>?&]+@[^\s@,;<>?&]+\.[^\s@,;<>?&]+$/,KEY='fuera-mis-datos',F=['correo','nombre','otros','tel','repn'],MAX=25;
+// Web de la empresa -> correo de privacidad. Datenanfragen (CC0) y webs de las empresas, dic. 2026.
+const DIR={"ashampoo.com":"privacy@ashampoo.com","cdiscount.com":"informatique-et-libertes@cdiscount.com","optica2000.com":"dpd@grandvisionspain.es","ikea.com":"tusdatos@ikea.com","advanzia.com":"dataprotection@advanzia.com","amazon.es":"eu-privacy@amazon.es","avm.de":"datenschutz@avm.de","henneomagazines.com":"dpo@henneomagazines.com","bigpoint.net":"privacy@bigpoint.net","bit4coin.net":"support@bit4coin.net","bunq.com":"privacy@bunq.com","cabify.com":"dpo@cabify.com","covimedical.de":"email@covimedical.de","dazn.com":"datasubjectrights@dazn.com","deliveroo.co.uk":"dpo@deliveroo.com","ewealth.cc":"support@ewealth.cc","fnac.com":"dpo@fnacdarty.com","gameforge.com":"datenschutz@gameforge.com","gfk.com":"dpo@gfk.com","glooko.com":"privacy@glooko.com","henneo.com":"dpo@henneo.com","jimmyfairly.com":"dpo@jimmyfairly.com","karmaresponse.com":"dpo@karmaresponse.com","liveramp.es":"privacy.es@liveramp.com","marksandspencer.com":"customer.dpo@customersupport.marksandspencer.com","masmovil.es":"dpo@masmovil.com","meeticaffinity.es":"privacy@meeticaffinity.es","missguided.com":"data@missguided.com","monki.com":"customerservice@monki.com","nextdoor.com":"privacy@nextdoor.com","octotelematics.com":"dpo@octotelematics.com","openbank.de":"datenschutz@openbank.com","sevdesk.de":"privacy@sevdesk.de","privilegiosencompras.es":"dpo@privilegiosencompras.es","se.com":"Global-Data-Privacy@schneider-electric.com","sendinblue.com":"privacy@sendinblue.com","shopbuddies.de":"privacy@woolsocks.eu","stories.com":"customerservice@stories.com","swapfiets.es":"privacy@swapfiets.com","tellows.de":"datenschutz@tellows.de","texa.com":"dpo@texa.com","untis.at":"datenschutz@untis.at","weekday.com":"customerservice@weekday.com","wirkaufendeinauto.de":"datenschutz@wirkaufendeinauto.de","yazio.com":"help@yazio.com","zucchetti.it":"dpo@zucchetti.it","gmx.net":"datenschutz@gmxnet.de","avast.com":"dpo@avast.com","bere.al":"contact@bere.al","cloudflare.com":"sar@cloudflare.com","digicert.com":"privacy@digicert.com","flipboard.com":"privacy@flipboard.com","gandi.net":"dpo@gandi.net","getdigital.de":"info@getdigital.de","godaddy.com":"privacy@godaddy.com","heinlein-support.de":"privacy@heinlein-support.de","hetzner.de":"data-protection@hetzner.com","joinhoney.com":"privacy@joinhoney.com","kaspr.io":"privacy@kaspr.io","marriott.com":"privacy@marriott.com","n26.com":"datenschutz@n26.com","newegg.com":"privacy@newegg.com","pinterest.com":"privacy-support@pinterest.com","quora.com":"privacy@quora.com","radio.de":"datenschutz@radio.de","redsift.com":"privacy@redsift.io","slack.com":"privacy@slack.com","spotify.com":"privacy@spotify.com","springernature.com":"dataprotection@springernature.com","tutanota.com":"hello@tutao.de","wfh.team":"support@wfh.team","zoho.com":"privacy@zohocorp.com","123greetings.com":"privacy@123greetings-inc.com","1plusx.com":"privacy@1plusx.com","23andme.com":"privacy@23andme.com","33across.co.uk":"privacy@33across.com","hubs.com":"legal@3dhubs.com","4care.de":"datenschutz@4care.de","athinkingape.com":"support@athinkingape.com","ablo.live":"help-en@ablo.live","academia.edu":"privacy@academia.edu","accelevents.com":"privacy@accelevents.com","accor.com":"data.privacy@accor.com","accordantmedia.com":"privacy@accordantmedia.com","acuityads.com":"privacy@acuityads.com","ada.com":"dpo@ada.com","adagio.io":"dpo@adagio.io","adara.com":"dpo@adara.com","digitalturbine.com":"privacy@digitalturbine.com","adelphic.com":"dpo@adelphic.com","adform.com":"dpo@adform.com","adgear.com":"privacy@adgear.com","adguard.com":"privacy@adguard.com","adhese.eu":"info@adhese.com","adikteev.com":"dpo@adikteev.com","adition.com":"info@adition.com","adjust.com":"privacy@adjust.com","adkernel.com":"contact@adkernel.com","adludio.com":"privacy@adludio.com","admedo.com":"privacy-request@admedo.com","adobe.com":"dpo@adobe.com","adp.com":"DataProtectionOfficer.ADPEMEA@adp.com","adressdruck.de":"datenschutz@kreativrecht.de","adroll.com":"support@nextroll.com","adsquare.com":"privacy@adsquare.com","adux.com":"privacy@adux.com","advanced-store.com":"privacy@advanced-store.com","hybridtheory.com":"privacy@hybridtheory.com","airarabia.com":"contactus@airarabia.com","airbnb.com":"dpo@airbnb.com","airlineassessmentprep.com":"contact@airlineassessmentprep.com","aklamio.com":"datenschutzbeauftragter@datenschutzexperte.de","alibaba.com":"dataprotection@service.alibaba.com","aliexpress.com":"dataprotection.ae@aliexpress.com","alikeaudience.com":"privacy@alikeaudience.com","alphonso.tv":"infoEU@alphonso.tv","amazinghiring.com":"dpo@amazinghiring.com","amazon.com":"eu-privacy@amazon.es","americanexpress.com":"DPO-Europe@aexp.com","amobee.com":"amobeeprivacy@amobee.com","amplitude.com":"privacy@amplitude.com","ancestry.com":"dpo@ancestry.com","anycoindirect.eu":"privacy@anycoindirect.eu","apollo.io":"privacy@apollo.io","apple.com":"contactus.de@euro.apple.com","applovin.com":"dataprotection@applovin.com","appreciate.mobi":"privacy@appreciate.mobi","appsflyer.com":"privacy@appsflyer.com","appsumo.com":"support@appsumo.com","aptoide.com":"personal-data@aptoide.com","arkoselabs.com":"privacy@arkoselabs.com","armedangels.com":"anfragen@projekt29.de","art.com":"privacy@art.com","asmodee-digital.com":"DPO@asmodee.com","asos.com":"dataprotection@asos.com","atlassian.com":"eudatarep@atlassian.com","audiencerate.com":"privacy@audiencerate.com","audigent.com":"privacy@audigent.com","aufstehen.de":"datenschutz@aufstehen.de","autobahn.de":"datenschutz@autobahn.de","autocode.com":"support@autocode.com","autodesk.com":"privacy.questions@autodesk.com","automattic.com":"privacypolicyupdates@automattic.com","avira.com":"data-privacy@avira.com","awin.com":"global-privacy@awin.com","ayondo.com":"midas@ayondo.one","b2b-datenbank.de":"datenschutz@b2b-datenbank.de","backblaze.com":"privacy@backblaze.com","bag-selection.ch":"admin@bag-selection.ch","bandcamp.com":"support@bandcamp.com","banggood.com":"data@banggood.com","base.com":"privacy@base.com","base-plus.fr":"dpo@base-plus.fr","basecamp.com":"privacy@basecamp.com","bazaarofmagic.eu":"support@bazaarofmagic.eu","bazaarvoice.com":"privacy@bazaarvoice.com","bluebrixx.com":"contact@bluebrixx.com","bbc.com":"dpa.officer@bbc.co.uk","beeswax.com":"privacy@beeswax.com","bendingspoons.com":"privacy@bendingspoons.com","bethesda.net":"privacy@support.zenimax.com","betterworldbooks.com":"privacy@betterworldbooks.com","binance.com":"dpo@binance.com","biontech.de":"data.privacy@biontech.de","bird.co":"privacy@bird.co","bitly.com":"privacy-eu@bit.ly","blablacar.de":"dataprotection@blablacar.com","blackbeards.de":"kontakt@blackbeards.de","blizzard.com":"DPO@blizzard.com","blk-app.com":"privacy@support.blk-app.com","boerse-stuttgart.de":"dsb@boerse-stuttgart.de","bold.com":"privacy@bold.com","bolt.eu":"privacy@bolt.eu","bombora.com":"privacy@bombora.com","boohoo.com":"DPO@boohoo.com","bookdepository.com":"help@support.bookdepository.com","booking.com":"dataprotectionoffice@booking.com","bookmyshow.com":"allears@bookmyshow.com","botsentinel.com":"support@botsentinel.com","wunderkind.co":"privacyrequests@wunderkind.co","branch.io":"privacy@branch.io","brandmaker.com":"info@brandmaker.com","brooksrunning.com":"privacy@brooksrunning.com","brose.com":"datenschutz@brose.com","buffer.com":"hello@buffer.com","bumble.com":"DPO@bumble.com","bunnycdn.com":"support@bunnycdn.com","burda-forward.de":"burdaforward@datenschutzanfrage.de","bustedtees.com":"legal@bustedtees.com","buzzfeed.com":"data-privacy@buzzfeed.com","calldorado.com":"info@appvestor.com","cameo.com":"dataprotection@cameo.com","campact.de":"datenschutz@campact.de","canva.com":"privacy@canva.com","captify.co.uk":"privacy@captify.co.uk","carfax.eu":"privacy@carfax.eu","catalina.com":"privacyteam@catalina.com","fenris.com":"request@privacy.fenris.com","cdprojekt.com":"dpo@cdprojektred.com","cellex.me":"datenschutz@cellex.me","change.org":"dpt@change.org","chargebackhit.com":"support@chargebackhit.com","chartboost.com":"privacy@chartboost.com","chispa-app.com":"privacy@support.chispa-app.com","choozle.com":"privacy@choozle.com","clearview.ai":"legal-requests@clearview.ai","cleverreach.com":"info@cleverreach.com","clickagy.com":"privacy@clickagy.com","clicksco.com":"data.protectionuk@havas.com","getclockwise.com":"support@getclockwise.com","getcloudapp.com":"compliance@getcloudapp.com","coca-cola.com":"privacy@coca-cola.com","codeanywhere.com":"support@codeanywhere.com","codesandbox.io":"support@codesandbox.io","cognosphere.com":"privacy@hoyoverse.com","cogora.com":"data@cogora.com","cohost.org":"privacy@cohost.org","coinbase.com":"dpo@coinbase.com","coingate.com":"dpo@coingate.com","coinlist.co":"privacy@coinlist.co","coinmarketcap.com":"legal@coinmarketcap.com","companyspotter.com":"privacy@companyspotter.com","condenast.com":"dpo@condenast.com","connatix.com":"privacy@connatix.com","connexity.com":"dataprotection@connexity.com","contactout.com":"support@contactout.com","bandsintown.com":"dpo@bandsintown.com","couchsurfing.com":"couchsurfing@datarep.com","coursehero.com":"coursehero@gdpr-rep.com","coursera.org":"privacy@coursera.org","cpx-onlineactive.com":"datenschutz@cpx-onlineactive.com","crisp.chat":"support@crisp.chat","criteo.com":"dpo@criteo.com","crowdmade.com":"support@crowdmade.com","crowscrowscrows.com":"hello@crowscrowscrows.com","crunchyroll.com":"SPE_EU_Privacy_Contact@spe.sony.com","crypto.com":"dpo@crypto.com","crystalknows.com":"hello@crystalknows.com","cubic.com":"website@cubic.com","cuebiq.com":"privacy@cuebiq.com","curiositystream.com":"help@curiositystream.com","curve.com":"dpo@imaginecurve.com","cyberghostvpn.com":"support@cyberghost.ro","cyon.ch":"privacy@cyon.ch","daedalic.com":"info@nimrod-rechtsanwaelte.de","dailymail.co.uk":"dataprotection@dmgmedia.co.uk","dailymotion.com":"feedback@dailymotion.com","dannemann.com":"datenschutz@dannemann.com","datacamp.com":"privacy@datacamp.com","dataplusmath.com":"privacy@dataplusmath.com","datarade.ai":"privacy@datarade.ai","dataxtrade.com":"privacy@dataxtrade.com","datenanfragen.de":"datenschutz@datenanfragen.de","dbdialog.de":"info@dbdialog.de","dbrs.com":"privacy@dbrsmorningstar.com","dealfront.com":"privacy@dealfront.com","deepdiscount.com":"privacy@deepdiscount.com","deezer.com":"privacy@deezer.com","deltaprojects.com":"privacy@deltaprojects.com","demandbase.com":"privacy@demandbase.com","denic.de":"privacy@denic.de","bahn.de":"p.d-datenschutz@deutschebahn.com","dw.com":"datenschutz@dw.com","dev.to":"support@dev.to","digitalocean.com":"privacy@digitalocean.com","digitize.ie":"privacy@digitize.ie","discord.com":"privacy@discord.com","thewaltdisneycompany.com":"EMEA.dataprotection@disney.com","dispo.fun":"support@dispo.fun","disqus.com":"privacy@disqus.com","disroot.org":"data.protection.officer@disroot.org","dnafit.com":"compliance@dnafit.com","dnsimple.com":"privacy@dnsimple.com","docusign.com":"privacy@docusign.com","dogado.de":"datenschutz@dogado.de","name.com":"privacy@donuts.email","dorothyperkins.com":"DPO@debenhams.co.uk","drawboard.com":"privacy@drawboard.com","dropbox.com":"privacy@dropbox.com","droplr.com":"legal@droplr.com","dstillery.com":"privacy@dstillery.com","duckduckgo.com":"legal@duckduckgo.com","duolingo.com":"privacy@duolingo.com","dynadot.com":"DataProtectionOfficer@dynadot.com","easyjet.com":"data.protection@easyjet.com","ebase.com":"datenschutz-ebase@ebase.com","ecolog-international.com":"dpo@ecolog-international.com","efficientip.com":"info@efficientip.com","elsevier.com":"DPO@elsevier.com","emerse.com":"dataprotectionofficer@emerse.com","emsisoft.com":"dpo@emsisoft.com","enom.com":"privacy@enom.com","epicgames.com":"dpo@support.epicgames.com","epsilon.com":"privacy@epsilon.com","erasmusu.com":"legal@erasmusu.com","etoro.com":"privacy@etoro.com","ets.org":"etsinfo@ets.org","etsy.com":"dpo@etsy.com","worx.com":"datenschutzeu@positecgroup.com","evans.co.uk":"customer.service@evans.co.uk","evernote.com":"privacy@evernote.com","exoscale.com":"privacy@exoscale.com","exotargets.com":"datenschutzanfrage@exotargets.de","expedia.de":"Privacy@expedia.com","exponential.com":"privacy@exponential.com","eyeota.com":"privacy@eyeota.com","ezoic.com":"legal@ezoic.com","faceapp.com":"privacy@faceapp.com","fairphone.com":"privacy@fairphone.com","fakespot.com":"contact@fakespot.com","fanatical.com":"support@fanatical.com","fastmail.com":"dataprotection@fastmailteam.com","feedly.com":"privacy@feedly.com","figuya.com":"kontakt@figuya.de","fintiba.com":"privacy@fintiba.com","firmenliste.net":"datenschutz@firmenliste.net","fischertechnik.de":"info@fischer.de","fishpond.com":"service@fishpond.com","fitbit.com":"privacy@fitbit.com","fiverr.com":"privacy@fiverr.com","flashtalking.com":"privacy@flashtalking.com","flatastic-app.com":"gdpr@flatastic-app.com","eyeo.com":"privacy@eyeo.com","foxway.com":"privacy@foxway.com","flixbus.de":"data.protection@flixbus.com","flux.fail":"info@flux.fail","fonoa.com":"gdpr@fonoa.com","formula1.com":"general@en.formula1.com","fosters.com":"privacy@edpo.brussels","foursquare.com":"privacy@foursquare.com","foxnews.com":"ldepartment@foxnews.com","fragrantica.com":"gdpr@fragrantica.com","freelancer.com":"privacy-officer@freelancer.com","freewheel.com":"legalnotices@freewheel.tv","freshworks.com":"dpo@freshworks.com","frontier.co.uk":"dataprotection@frontier.co.uk","funimation.com":"SPE_EU_Privacy_Contact@spe.sony.com","futuraemedia.com":"info@futuraemedia.com","futureplc.com":"dpo@futurenet.com","fyfeweb.com":"dpo@fyfeweb.com","g2a.com":"dpo@g2a.com","gabriele-altpeter.info":"datenschutz@gabriele-altpeter.info","gameloft.com":"DataProtectionSupport@gameloft.com","gamned.com":"privacy@gamned.com","garmin.com":"euprivacy@garmin.com","gartentraum.de":"service@gartentraum.de","gartner.com":"privacy@gartner.com","gdata.de":"dsgvo@gdata.de","ihm.de":"datenschutz@ghm.de","github.com":"privacy@github.com","gitlab.com":"DPO@gitlab.com","summalinguae.com":"iod@summalinguae.com","glovoapp.com":"dpo@glovoapp.com","gmmi.com":"legal@us.generaliglobalassistance.com","gog.com":"privacy@gog.com","goto.com":"privacy@goto.com","grammarly.com":"privacy@grammarly.com","gravyanalytics.com":"privacy@gravyanalytics.com","greencell.global":"support@greencell.global","grindr.com":"privacy@grindr.com","groundtruth.com":"privacy@groundtruth.com","wppmedia.com":"DPO@wppmedia.com","grover.com":"imprint@grover.com","growbots.com":"privacy@growbots.com","gumgum.com":"dataprivacy@gumgum.com","gyrosco.pe":"support@gyrosco.pe","hackclub.com":"team@hackclub.com","hackerone.com":"privacy@hackerone.com","hallo-vegan.de":"datenschutz@hallo-vegan.de","hcaptcha.com":"support@hcaptcha.com","hd-toner.de":"info@hd-toner.de","headspace.com":"help@headspace.com","makeheadway.com":"support@get-headway.com","helpshift.com":"privacy@helpshift.com","hertz.de":"euprivacy@hertz.com","hireright.com":"dpo@hireright.com","hit.co.uk":"dataprotection@hit.co.uk","hivesocial.app":"support@hivesocial.app","holvi.com":"privacy@holvi.com","hootsuite.com":"privacy@hootsuite.com","hostinger.com":"gdpr@hostinger.com","hostpoint.ch":"privacy@hostpoint.ch","houseofkaizen.com":"justask@houseofkaizen.com","htc.com":"global-privacy@htc.com","huawei.com":"mobile@huawei.com","humblebundle.com":"privacy@humblebundle.com","iabtechlab.com":"support@iabtechlab.com","iamfy.co":"dataprotection@iamfy.co","ibm.com":"ibmidsupportuk@ibm.com","id5.io":"privacy@id5.io","idaia.group":"dpo@cartegie.com","idenfy.com":"dpo@idenfy.com","identity.digital":"privacy@identity.digital","ifpi.org":"info@ifpi.org","ifttt.com":"IFTTT@gdpr-rep.com","iitr-cert.com":"email@iitr.de","imgur.com":"privacy@imgur.com","improvmx.com":"support@improvmx.com","indexexchange.com":"gdpr@legalarmy.net","indiegogo.com":"privacy@indiegogo.com","ingenico.com":"dataprivacy@ingenico.com","inmobi.com":"dsr@inmobi.com","innity.com":"privacy@innity.com","innogames.com":"privacy@innogames.com","innovid.com":"privacy@innovid.com","intercom.com":"legal@intercom.com","interrail.eu":"privacy@eurail.com","inthestyle.com":"sean@twentytwentydigital.co.uk","2go.com":"legal@invoice2go.com","inwx.de":"datenschutz@inwx.de","ionos.de":"datenschutz@ionos.de","ipromote.com":"privacy@ipromote.com","iqm.com":"privacy@iqm.com","jaduda.com":"oba@goldbach.jaduda.com","jetbrains.com":"privacy@jetbrains.com","jimdo.com":"datenschutz@jimdo.com","jimmyjoy.com":"love@jimmyjoy.com","johnlewis.com":"DPO@johnlewis.co.uk","clubhouse.com":"privacy@clubhouse.com","boden.com":"DPO@boden.com","jumio.com":"privacy@jumio.com","justwatch.com":"privacy@justwatch.com","kachelmannwetter.com":"info@kachelmann.com","kaspersky.de":"dpo@kaspersky.com","kayak.de":"privacy@kayak.com","keybase.io":"privacy@keybase.io","kickstarter.com":"dpo@kickstarter.com","kidoz.net":"dpo@kidoz.net","kinguin.net":"gdpr@kinguin.net","kivuto.com":"privacy@kivuto.com","klm.nl":"KLMPrivacyOffice@klm.com","knorex.com":"privacy@knorex.com","plaion.com":"dpo@plaion.com","komoot.com":"feedback@komoot.de","konsolenkost.de":"info@konsolenkost.de","kotisdesign.com":"info@kotisdesign.com","kupona.de":"datenschutz@kupona.de","kustomer.com":"privacy@kustomer.com","lavishalice.com":"care@lavishalice.com","leanplum.com":"privacy@leanplum.com","learnship.com":"DPO@learnship.com","ledger.com":"privacy@ledger.fr","lego.com":"privacy.officer@LEGO.com","doubleverify.com":"privacy-policy@doubleverify.com","lendermarket.com":"dpo@lendermarket.com","lgt.li":"lgt.datenschutz@lgt.com","likee.com":"legal@likee.video","li.me":"privacy@li.me","lingvist.com":"langlearn08@gmail.com","akamai.com":"privacy@akamai.com","linzi.com":"cs@linzi.com","liveintent.com":"privacy@liveintent.com","logitech.com":"privacy@logitech.com","lotame.com":"privacy@lotame.com","lottoland.com":"dpo@lottoland.com","lusha.co":"Privacy@Lusha.com","delica.ch":"datenschutz@delica.com","maginteractive.com":"privacy@maginteractive.com","mailchimp.com":"personaldatarequests@mailchimp.com","mailcommerce.de":"datenschutz@mailcommerce.de","mailgun.com":"privacy@mailgun.com","mailhardener.com":"privacy@mailhardener.com","mailjet.com":"privacy@mailgun.com","tp.com":"privacy@teleperformance.com","clickup.com":"data@clickup.com","mapillary.com":"support@mapillary.zendesk.com","marketscube.com":"support@marketscube.email","mastercard.de":"privacyanddataprotection@mastercard.com","matchoffice.com":"info@matchoffice.com","mathsgear.co.uk":"data@mathsgear.co.uk","matrix.org":"dpo@matrix.org","mcm-init.com":"we@mcm-init.com","mdm.de":"datenschutz@mdm.de","me.app":"help@me.app","media.net":"privacy@media.net","mediafinanz.de":"datenschutz@mediafinanz.de","mediamath.com":"privacy@mediamath.com","mediavine.com":"privacy@mediavine.com","meetup.com":"privacy@meetup.com","mega.io":"privacy@mega.nz","meinestadt.de":"info@meinestadt.de","mheducation.com":"privacy@mheducation.com","mi.com":"grievance.officer@xiaomi.com","migadu.com":"contact@migadu.com","milanote.com":"info@milanote.com","miles-and-more.com":"datenschutz@dlh.de","miniinthebox.com":"dataprotectionofficer@lightinthebox.com","mintegral.com":"privacy@mintegral.com","mintos.com":"dpo@mintos.com","mixpanel.com":"dpo@mixpanel.com","mmoga.com":"cong@mmoga.com","mollie.com":"privacy@mollie.com","monday.com":"dpo@monday.com","moo.com":"data.privacymanager@moo.com","morganstanley.com":"dataprotectionoffice@morganstanley.com","mozilla.org":"compliance@mozilla.com","mullvad.net":"support@mullvadvpn.net","mylife.com":"privacy@mylife.com","mymiglia.com":"dpo@mymiglia.com","mint.ai":"dpo@mint.ai","myspace.com":"dpo@myspace.com","mytheresa.com":"info@mytheresa.com","myunidays.com":"unidays_eu_representative@planit.legal","namecheap.com":"dpo@namecheap.com","nanointeractive.com":"privacy@nanointeractive.com","napster.com":"privacy@napster.com","howl.link":"privacy@howl.link","nativo.com":"privacy@nativo.com","nbcnews.com":"privacy@nbcuni.com","ncaudienceexchange.com":"privacypolicy@newscorp.com","neatnik.net":"privacy@neatnik.net","neodatagroup.com":"dpo@neodatagroup.com","neory.com":"privacy@neory.com","netflix.com":"privacy@netflix.com","home.neustar":"privacy@team.neustar","newlook.com":"privacy@newlook.com","nexstar.tv":"PrivacyAdministrator@nexstar.tv","nextroll.com":"dpo@nextroll.com","nianticlabs.com":"dpo@nianticlabs.com","nielsen.com":"privacy.department@nielsen.com","nike.com":"privacy@nike.com","nintendo.de":"dataprotectionofficer@nintendo.de","inmarket.com":"privacy@inmarket.com","nitrado.net":"datenschutz@marbis.net","noip.com":"privacy@noip.com","nortonlifelock.com":"nll_privacy@GenDigital.com","notion.so":"team@makenotion.com","npr.org":"privacy@npr.org","numberly.com":"dpo@numberly.com","nvidia.com":"privacy@nvidia.com","nytimes.com":"privacy@nytimes.com","odgersberndtson.com":"data.administrator@odgersberndtson.com","omnicommediagroup.com":"privacy@omnicommediagroup.com","one.com":"support@de.one.com","onesignal.com":"Privacy@OneSignal.com","onlinetvrecorder.com":"webmaster@onlinetvrecorder.com","openai.com":"dsar@openai.com","openpetition.de":"datenschutz@openpetition.de","openx.com":"privacy@openx.com","optilyz.com":"datenschutz@optilyz.com","optimizely.com":"privacy@optimizely.com","outbrain.com":"ob-privacy@tead.com","outfittery.com":"help@outfittery.de","owncloud.com":"info@owncloud.com","owncube.com":"support@owncube.com","oxylabs.io":"privacy@oxylabs.io","padsquad.com":"privacy@padsquad.com","panic.com":"gdpr@panic.com","patreon.com":"privacy@patreon.com","paymill.org":"privacy@klikandpay.com","payoneer.com":"DPO@payoneer.com","perfectgym.com":"dpo@perfectgym.com","perxtech.com":"dpo@getperx.com","piranhagames.com":"dpo@piranhagames.com","pkgator.com":"info@pkgator.com","planet49.com":"privacy@planet49.com","planoly.com":"support@planoly.com","platform161.com":"privacy@platform161.com","playstation.com":"siee.dpo@sony.com","plex.tv":"dataprotection@plexapp.com","pluralsight.com":"support@pluralsight.com","getpocket.com":"privacy@getpocket.com","porkbun.com":"privacy@porkbun.com","posteo.de":"datenschutz@posteo.de","pradeo.com":"dataprivacy@pradeo.com","prettylittlething.com":"customerservices@prettylittlething.com","privacybee.com":"support@privacybee.com","privateinternetaccess.com":"privacy@privateinternetaccess.com","proofpoint.com":"privacy@proofpoint.com","ptp.cloud":"info@ptp.cloud","publicismedia.de":"privacy@publicismedia.de","pubmatic.com":"privacy@pubmatic.com","entravision.com":"privacy@entravision.com","pulsepoint.com":"privacy@pulsepoint.com","q-division.de":"datenschutz@q-division.de","quantcast.com":"privacy.qil@quantcast.com","quizlet.com":"privacy-eu@quizlet.com","qwant.com":"dpo@qwant.com","radissonhotels.com":"dataprotection@radissonhotels.com","radiusnetworks.com":"privacy@radiusnetworks.com","rapidmail.de":"datenschutz@rapidmail.de","raygun.com":"dpa@raygun.com","razer.com":"dpo@razer.com","readdle.com":"dpo@readdle.com","reddit.com":"redditdatarequests@reddit.com","redhat.com":"privacy@redhat.com","report-uri.com":"info@report-uri.com","rescuetime.com":"dpo@rescuetime.com","resonate.com":"info@resonate.com","revcontent.com":"dpo@revcontent.com","revealmobile.com":"optout@revealmobile.com","revolut.com":"dpo@revolut.com","rewe-group.com":"rewe-group@datenschutz-sued.de","rhythmone.com":"privacy@tremorinternational.com","riotgames.com":"dpo@riotgames.com","riseup.net":"collective@riseup.net","riskident.com":"datenschutz@riskident.com","riskified.com":"privacy@riskified.com","rockerbox.com":"privacy@rockerbox.com","rocket.chat":"privacy@rocket.chat","rocketreach.co":"article27@verasafe.com","roku.com":"privacy@roku.com","roq.ad":"privacy@roq.ad","rosebikes.de":"datenschutz@rosebikes.com","rosettastone.com":"privacyofficer@rosettastone.com","rubiconproject.com":"privacy@rubiconproject.com","ruhrtone.com":"info@ruhrtone.com","runalyze.com":"support@runalyze.com","runtastic.com":"dataprotection@runtastic.com","ryanair.com":"DPO@ryanair.com","safer-networking.org":"support@safer-networking.org","sales.rocks":"datasubjectrequest@sales.rocks","salesforce.com":"privacy@salesforce.com","samba.tv":"privacy@samba.tv","samsung.com":"dataprotection@samsung.com","scaleway.com":"privacy@scaleway.com","scoota.com":"info@scoota.com","comscore.com":"DSR@comscore.com","seamless.ai":"eurep@itgovernance.eu","seba.swiss":"dataprotection@seba.swiss","sectigo.com":"DPOfficer@sectigo.com","sedo.de":"datenschutz@sedo.de","segway.com":"info@segway.eu.com","semasio.com":"privacy@semasio.com","senfcall.de":"datenschutz@senfcall.de","sevenonemedia.com":"mysevenone@sevenonemedia.de","shapr3d.com":"userdata@shapr3d.com","sharethis.com":"dpo@sharethis.com","sharethrough.com":"dpo@sharethrough.com","shein.com":"privacy@sheingroup.com","shimano.com":"privacy@shimano-eu.com","shopbop.com":"service@shopbop.com","shutterstock.com":"privacy@shutterstock.com","sift.com":"privacy@sift.com","signal.org":"privacy@signal.org","similarweb.com":"dpo@similarweb.com","simpleanalytics.com":"privacyquestions@simpleanalytics.com","simplelogin.io":"privacy@simplelogin.io","simpli.fi":"privacy@simpli.fi","skillshare.com":"skillshare@gdpr-rep.com","skimlinks.com":"dpo@skimlinks.com","slotozilla.com":"info@slotozilla.com","sma.de":"datenschutz@SMA.de","sv-europe.com":"info@sv-europe.com","smartadserver.com":"privacy@smartadserver.com","smartclip.com":"privacy@smartclip.tv","smtp2go.com":"ticket@smtp2go.com","smugmug.com":"help@SmugMug.com","snap.com":"dpo@snap.com","dunnhumby.com":"individualrights@dunnhumby.com","sojern.com":"sojernprivacy@sojern.com","solarisgroup.com":"privacy@solarisgroup.com","solarwinds.com":"privacy@solarwinds.com","songkick.com":"privacy@songkick.com","sonypictures.com":"SPE_EU_Privacy_Contact@spe.sony.com","sooner.de":"privacy@sooner.de","soundcloud.com":"dataprotection@soundcloud.com","soundhound.com":"privacy@soundhound.com","sovendus.com":"data-protection@sovendus.com","soverin.net":"support@soverin.net","sovrn.com":"privacy@sovrn.com","sparkasse-hannover.de":"datenschutzbeauftragter@sparkasse-hannover.de","splitwise.com":"support@splitwise.com","sportsdirect.com":"cs@sportsdirect.com","openweb.com":"privacy@openweb.com","spotahome.com":"privacy@spotahome.com","spreadshirt.net":"privacy@spreadshirt.net","stackexchange.com":"privacy@stackoverflow.com","nebula.tv":"privacy@nebula.tv","starlink.com":"privacy@spacex.com","start.io":"privacy@start.io","startmail.com":"privacypolicy@startmail.com","starz.com":"privacy@starz.com","stats.fm":"dpo@stats.fm","valvesoftware.com":"questions@valvesoftware.com","stiftung-drja.de":"datenschutz@stiftung-drja.de","strava.com":"dpo@strava.com","stroeer-x.de":"datenschutz@stroeer-x.de","studydrive.net":"legal@stepstone.de","suno.com":"privacy@suno.ai","supercell.com":"legal-requests@supercell.com","superhuman.com":"privacy@superhuman.com","supersonic.com":"dpo@ironsrc.com","suse.com":"privacy@suse.com","sygnum.com":"dpo@sygnum.com","tdsynnex.com":"Privacy@TDSYNNEX.com","taboola.com":"privacy@taboola.com","talkingdata.com":"td_legal@tendcloud.com","tandem.net":"privacy@tandem.net","tapjoy.com":"privacy@tapjoy.com","target-team-europe.com":"service@target-team-europe.com","teads.com":"dpo@teads.com","teamspeak.com":"privacy@teamspeak.com","teamviewer.com":"privacy@teamviewer.com","techgur.com":"info@techgur.com","teespring.com":"privacy@spri.ng","telaria.com":"privacy@telaria.com","telestream.net":"gdpr@telestream.net","temelio.com":"dpo@temelio.com","tesla.com":"privacy@tesla.com","testingtime.com":"dpo@norstatgroup.com","theadex.com":"legal@theadex.com","theguardian.com":"dataprotection@theguardian.com","thehut.com":"customer.experience@thehutgroup.com","theretailequation.com":"privacy@theretailequation.com","thetradedesk.com":"dpo@thetradedesk.com","reuters.com":"privacy.enquiries@tr.com","threema.ch":"privacy@threema.ch","spacehey.com":"info@tibush.com","tidal.com":"support@tidal.com","tinc.gmbh":"datenschutz@tinc.gmbh","tobit.com":"datenschutz@tobit.com","tomtom.com":"privacy@tomtom.com","top.gg":"privacy@top.gg","tradedoubler.com":"privacy@tradedoubler.com","trading212.com":"dpo@trading212.com","travelpayouts.com":"support@travelpayouts.com","traviangames.com":"privacy@traviangames.com","travix.com":"privacy@travix.com","tree-nation.com":"contactus@tree-nation.com","trellis.law":"support@trellis.law","tricount.com":"privacy@tricount.com","trillertv.com":"support@trillertv.com","triplelift.com":"platformprivacy@triplelift.com","trulioo.com":"privacy@trulioo.com","trustpilot.com":"privacy@trustpilot.com","tucows.com":"dpo@tucows.com","turner.com":"EMEA.privacy@turner.com","twilio.com":"privacy@twilio.com","twitch.tv":"privacy@twitch.tv","typeform.com":"dpo@typeform.com","u-earth.store":"legal@u-earth.eu","udacity.com":"privacy@udacity.com","udemy.com":"privacy@udemy.com","underarmour.com":"privacy@underarmour.com","perion.com":"privacy@perion.com","unifaun.com":"dpo@unifaun.com","unilever.com":"unilever.privacy@unilever.com","united-internet-media.de":"datenschutz@united-internet-media.de","unity.com":"DPO@unity3d.com","unstoppabledomains.com":"privacy@unstoppabledomains.com","untappd.com":"privacy@nextglass.co","unwirednetworks.net":"privacy@unwired.at","uphold.com":"data.privacy@uphold.com","ups.com":"germandpo@ups.com","upwork.com":"privacyrequests@upwork.com","airship.com":"privacy@airship.com","ouriginal.com":"dpo@ouriginal.com","useartemis.co":"hello@useartemis.co","utiq.com":"privacy@utiq.com","valassis.com":"privacyrequests@valassis.com","valimail.com":"privacy@valimail.com","vapiano.com":"info@vapiano.com","varickmm.com":"info@varickmm.com","vat19.com":"email@vat19.com","veja-store.com":"service-clients@veja-store.com","venntel.com":"privacy@venntel.com","ventla.io":"dataprivacy@ventla.io","vercel.com":"privacy@vercel.com","yahoo.com":"dpo-contact@yahooinc.com","vero.co":"dataprivacy@vero.co","verse.me":"dpo@verse.me","vestiairecollective.com":"dataprivacy@vestiairecollective.com","viactiv.de":"datenschutz@viactiv.de","vibrantmedia.com":"intellitxtsupport@vibrantmedia.com","viessmann.de":"datenschutz@viessmann.com","vimeo.com":"privacy@vimeo.com","visaeurope.com":"privacy@visa.com","visualdna.com":"nmcdata@nielsen.com","vivalu.com":"datenschutz@vivalu.com","vivid.money":"privacy@vivid.money","vk.com":"dpo@corp.my.com","voi.com":"dpo@voi.com","volkswagenag.com":"datenschutz@volkswagen.de","vonza.com":"info@vonza.com","vox.com":"VMprivacy@voxmedia.com","vultr.com":"legal@vultr.com","vungle.com":"privacy@vungle.com","w2ssolutions.com":"bd@w2ssolutions.com","wahoofitness.com":"privacy@wahoofitness.com","wallis.co.uk":"DPO@wallis.com","washingtonpost.com":"privacy@washpost.com","wattpad.com":"privacy@wattpad.com","we-conect.com":"privacy@we-conect.com","we.team":"privacy@we.team","weareilluma.com":"privacy@weareilluma.com","wearemiq.com":"privacy@miqdigital.com","newfold.com":"privacy@newfold.com","webid-solutions.de":"datenschutz@webid-solutions.de","webmart.de":"webmaster@webmart.de","weborama.com":"privacy@weborama.com","mapp.com":"privacy@mapp.com","wetter.com":"datenschutz@wetter.com","wetteronline.de":"datenschutz@wetteronline.de","wework.com":"privacy@wework.com","wikimediafoundation.org":"EUrepresentative.Wikimedia@twobirds.com","wildbit.com":"privacy@wildbit.com","wire.com":"privacy@wire.com","wirecard.com":"data.privacy@wirecard.com","wirtschaftundschule.de":"datenschutz@iwkoeln.de","wise.com":"privacy@wise.com","wix.com":"privacy@wix.com","wizzair.com":"data.protection@wizzair.com","wolt.com":"privacy@wolt.com","woltlab.com":"woltlab@woltlab.com","worldline.com":"dataprotection@worldline.com","wsj.com":"privacypolicy@dowjones.com","xtract.io":"support@xtract.io","xaxis.com":"privacy@xaxis.com","xing.com":"info@xing.com","yandex.com":"gdpr@yandex-team.ru","ycombinator.com":"hn@ycombinator.com","yesasia.com":"privacy@yesasia.com","yieldmo.com":"privacy@yieldmo.com","yieldr.com":"privacy@yieldr.com","yoc.com":"privacy@yoc.com","yvolve.shop":"service@yvolve.shop","zagg.com":"privacy@zagg.com","zap-hosting.com":"info@zap-hosting.com","zello.com":"privacy@zello.com","zemanta.com":"Privacy@outbrain.com","zeotap.com":"privacy@zeotap.com","zetaglobal.com":"privacy@zetaglobal.com","ziffdavis.com":"dpo@ziffdavis.com","zola.com":"privacy@zola.com","zomato.com":"privacy@zomato.com","zoom.us":"privacy@zoom.us","zoominfo.com":"privacy@zoominfo.com","zulutrade.com":"support@zulutrade.com","iberia.com":"oficinaDPO@iberia.es","iberia.es":"oficinaDPO@iberia.es","renfe.com":"derechos.viajeros@renfe.es","renfe.es":"derechos.viajeros@renfe.es","elcorteingles.es":"delegado.protecciondatos@elcorteingles.es","lidl.es":"protecciondedatos@lidlplus.es","lidlplus.es":"protecciondedatos@lidlplus.es","mediamarkt.es":"dpo@mediamarkt.es","pccomponentes.com":"lopd@pccomponentes.com","idealista.com":"privacidad@idealista.com","infojobs.net":"privacidad@infojobs.net","fotocasa.es":"privacidad.fotocasa@fotocasa.es","mango.com":"personaldata@mango.com","zara.com":"dataprotection@zara.com","aireuropa.com":"delegadopd@aireuropa.com","correos.com":"derechos.protecciondatos.correos@correos.com","correos.es":"derechos.protecciondatos.correos@correos.com","yaencontre.com":"privacidad@yaencontre.com","wallapop.com":"privacidad@wallapop.com"};
+const SCRIPT="// Lista las empresas que te escriben. Solo consulta fechas y remitentes: no envía, no borra y no manda nada fuera.\nfunction listaEmpresas() {\n  const busqueda = 'newer_than:1y {category:promotions unsubscribe \"darse de baja\" \"darte de baja\" \"cancelar suscripción\" \"cancelar la suscripción\"}';\n  const empresas = Object.create(null);\n  const desde = Date.now() - 365 * 86400000;\n  for (let i = 0; i < 1000; i += 100) {\n    const hilos = GmailApp.search(busqueda, i, 100);\n    if (!hilos.length) break;\n    GmailApp.getMessagesForThreads(hilos).forEach(function (mensajes) {\n      mensajes.forEach(function (mensaje) {\n        if (mensaje.getDate().getTime() < desde) return;\n        const de = mensaje.getFrom();\n        const correo = ((de.match(/<([^<>]+)>/) || [null, de])[1].match(/[^\\s<>\"]+@[^\\s<>\"]+/) || [''])[0].toLowerCase();\n        if (!correo) return;\n        const p = correo.split('@')[1].split('.');\n        const n = p.length > 2 && /^(com|co|org|gob|edu|net)$/.test(p[p.length - 2]) ? 3 : 2;\n        const web = p.slice(-n).join('.');\n        const nombre = de.replace(/<.*>/, '').replace(/[\"|]/g, '').trim() || web;\n        if (!/^(?:[a-z0-9-]+\\.)+[a-z]{2,}$/.test(web)) return;\n        if (!empresas[web]) empresas[web] = nombre + ' | ' + web;\n      });\n    });\n  }\n  const lista = Object.values(empresas).sort();\n  console.log(lista.length ? lista.join('\\n') : 'No he encontrado empresas.');\n}\n";
+const FORM={'vueling.com':'https://www.vueling.com/es/legal/politica-de-privacidad','carrefour.es':'https://www.carrefour.es/condiciones/formulario-derechos-privacidad.e'};
+// Direcciones leídas en la web de la propia empresa, dic. 2026. El resto procede de Datenanfragen.
+const SEEN=new Set('iberia.com iberia.es renfe.com renfe.es elcorteingles.es lidl.es lidlplus.es mediamarkt.es idealista.com infojobs.net fotocasa.es mango.com zara.com glovoapp.com aireuropa.com correos.com correos.es yaencontre.com wallapop.com'.split(' '));
+const POP='Amazon|amazon.es,Zara|zara.com,Shein|shein.com,AliExpress|aliexpress.com,El Corte Inglés|elcorteingles.es,Mango|mango.com,Ikea|ikea.com,MediaMarkt|mediamarkt.es,PcComponentes|pccomponentes.com,Lidl|lidl.es,Carrefour|carrefour.es,Asos|asos.com,Nike|nike.com,Booking|booking.com,Airbnb|airbnb.com,Vueling|vueling.com,Iberia|iberia.com,Ryanair|ryanair.com,easyJet|easyjet.com,Renfe|renfe.com,Cabify|cabify.com,Glovo|glovoapp.com,Wallapop|wallapop.com,Idealista|idealista.com,InfoJobs|infojobs.net,Netflix|netflix.com,Spotify|spotify.com,PlayStation|playstation.com,Samsung|samsung.com'.split(',').map(s=>s.split('|'));
+// g: m = venden datos de particulares (marcadas), b = datos de empresa (sin marcar), x = marcas del usuario.
+const C=[['informa','Informa D&B','m','clientes@informa.es'],['axesor','Axesor (Experian)','m','bcatcliente@experian.com'],['datacentric','Datacentric (Accumin)','m','privacidad.datacentric@accumin.com',1],['coregistros','Coregistros','m','dpo@coregistros.com'],['meydis','Meydis','m','dpo@meydis.com'],['miqado','Miqado','m','dpo@miqado.com'],['z99m','Z99M Digital','m','privacidad@z99m.com'],['publiactivos','Publiactivos','m','derechosRGPD@publiactivos.com'],['globo','Globo Digital','m','info@globodigitalagency.com'],['sfera','Sfera Editores','m','info@sfera.es'],['smspubli','SMSpubli','m','proteccion.datos@smspubli.com',1],['nodonorte','Soluciones Nodo Norte','m','info@comprarbasesdedatos.com',1],['zink','Zinkdirect','m','masinfo@zinkdirect.com',1],
+['iberinform','Iberinform','b','infoprotecciondatosiber@iberinform.es',1],['infoempresa','Infoempresa','b','privacy@infoempresa.com',1],['camerdata','Camerdata','b','informacion@camerdata.es',1],['brekia','Brekiadata','b','info@brekiadata.com',1],['netamo','Netamo (Dato Capital)','b','privacy@netamo.com',1],['kompass','Kompass','b','dpo@kompass.com',1],['lusha','Lusha','b','privacy@lusha.com',1],['kaspr','Kaspr','b','privacy@kaspr.io',1]].map(([id,n,g,e,u])=>({id,n,g,e,u}));
+
+// k: elegida; x[].m: 'ads' si usa la cuenta, 'del' si no; s: paso; o: ya ha abierto el correo.
+const fresh=()=>({p:{},c:{},x:[],k:{},s:0,o:false});let S=fresh();
+const every=()=>[...S.x.map(o=>({...o,g:'x'})),...C],all=()=>every().filter(c=>c.e),st=c=>S.c[c.id],on=c=>c.g==='x'?!c.off&&S.k[c.id]===true:(S.k[c.id]??(c.g==='m'&&!c.u));
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},due=(s,months=1)=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m+months-1,Math.min(d,new Date(y,m+months,0).getDate()))};
+const deadline=x=>due(x.received||x.d,x.ext?3:1);
+const fd=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),late=c=>st(c)?.s==='sent'&&D(today())>deadline(st(c));
+const dom=o=>o.id.slice(2),find=o=>'https://www.google.com/search?q='+enc(o.n+' política de privacidad correo protección de datos');
+let storageFailed=false, unreadable=false;
+function save(){
+ const warning=$('storage');
+ if(unreadable){
+  storageFailed=true;
+  warning.hidden=false;
+  warning.textContent='No se ha podido leer el historial. No guardaremos cambios para evitar sobrescribirlo. Prueba a recargar o usa «Empezar de nuevo» si quieres descartarlo.';
+  return false;
+ }
+ try {
+  localStorage.setItem(KEY,JSON.stringify(S));
+  storageFailed=false;
+  warning.hidden=true;
+ } catch {
+  storageFailed=true;
+  warning.hidden=false;
+  warning.textContent='No se ha podido guardar el cambio. Si cierras la página puedes perderlo. Los datos anteriores podrían seguir en este navegador. Para eliminarlos, borra los datos del sitio en el navegador.';
+ }
+ return !storageFailed;
+}
+const ml=()=>(S.p.correo||'').trim(),ready=()=>MAIL.test(ml());
+const pl=(n,a='empresa',b='empresas')=>n+' '+(n===1?a:b);
+const markers={
+ correo:'[TU CORREO]',nombre:'[TU NOMBRE]',otros:'[OTROS CORREOS]',
+ tel:'[TU TELÉFONO]',repn:'[NOMBRE DE LA PERSONA REPRESENTADA]'
+};
+const fillNotice='<span style="display:block"><b>Antes de enviar</b> Revisa los destinatarios. Si ves campos entre corchetes, como [TU TELÉFONO], complétalos en tu correo.</span>';
+function template(profile){
+ const result={correo:profile.correo?.trim()||markers.correo,otros:profile.otros?.trim()||''};
+ for(const key of ['nombre','tel','repn'])if(profile[key]?.trim())result[key]=markers[key];
+ return result;
+}
+function letter(k,c,mode='del',forLink=false){
+ const x=c&&st(c),profile=x?.identity||(x?{}:S.p);
+ const p=forLink?template(profile):profile,email=p.correo?.trim()||markers.correo;
+ const nm=p.nombre?.trim(),rep=p.repn?.trim(),me=nm||email,who=rep||me;
+ const sent=forLink?'[FECHA DE SOLICITUD]':x?.d?fd(D(x.d)):'(fecha)',ads=(x?.m||mode)==='ads',mis=rep?'los datos personales de '+rep:'mis datos personales';
+ const to='A la atención del responsable de protección de datos:',end='Atentamente,\n'+me,ref=`Me refiero a mi solicitud del ${sent}, relativa a ${who}${who===email?'':' ('+email+')'}.`;
+ const ids=['- Correo: '+email,(nm||rep)&&'- Nombre: '+who,p.otros?.trim()&&'- Otros correos: '+p.otros.trim(),p.tel?.trim()&&'- Teléfono: '+p.tel.trim()].filter(Boolean).join('\n');
+ const intro=rep?`Escribo en representación de ${rep} y puedo acreditar mi representación.`:'Ejerzo mis derechos de protección de datos.';
+ const stop='Me opongo al uso de '+mis+' para mercadotecnia directa por cualquier canal, incluida la elaboración de perfiles y la comunicación a terceros para ese fin (art. 21.2 y 21.3 RGPD). Retiro cualquier consentimiento otorgado para esos fines (art. 7.3 RGPD y, para comunicaciones electrónicas, art. 22.1 LSSI).';
+ const reply='Usen estos datos solo para tramitar la solicitud. Confirmen las medidas adoptadas sin dilación indebida y en un mes desde la recepción. Si procede una prórroga, comuníquenla dentro de ese mes con sus motivos (art. 12.3 RGPD).';
+ const T={
+ first:ads?['Oposición a publicidad y retirada del consentimiento',[to,intro,stop,'Deseo mantener la cuenta, los contratos y los avisos necesarios del servicio.','Datos para localizarme:\n'+ids,reply,end]]
+ :['Solicitud de supresión de datos y oposición a publicidad',[to,intro,stop,'Solicito la supresión de '+mis+' cuando proceda (art. 17 RGPD). Si deben conservar o bloquear algún dato, indiquen el motivo y el plazo aplicable (art. 32 LOPDGDD).','Solicito la información disponible sobre el origen de los datos si no se obtuvieron directamente de la persona afectada, y sobre sus destinatarios. Comuniquen la supresión a los destinatarios cuando proceda e identifíquenlos (arts. 15 y 19 RGPD).','Datos para localizarme:\n'+ids,reply,end]],
+ remind:['Recordatorio: solicitud de protección de datos sin respuesta',[to,ref,'No me consta una respuesta definitiva. Indiquen la fecha de recepción y el estado de la solicitud (art. 12.3 RGPD). Confirmen por escrito lo que han hecho o expliquen por qué no la atienden.','Si no recibo una respuesta adecuada, reclamaré ante la Agencia Española de Protección de Datos.',end]],
+ dni:['Respuesta a su petición de documento de identidad',[to,ref,'Solo pueden pedir información adicional si tienen dudas razonables sobre mi identidad (art. 12.6 RGPD). Indiquen cuáles son. Controlo este correo y pueden comprobarlo respondiendo aquí.','Si necesitan algo más, propongan un medio que exija menos datos que una copia del documento.',end]],
+ form:['Respuesta: solicitud ya presentada por correo',[to,ref,'No pueden denegar la solicitud solo porque haya elegido otro medio (art. 12.2 de la Ley Orgánica 3/2018). Tramiten la que ya recibieron.',end]],
+ no:['Disconformidad con su respuesta',[to,ref,ads?'Mi solicitud se limita a la publicidad. Deseo mantener la cuenta. '+stop+' Indiquen los motivos de su negativa (art. 12.4 RGPD).':'Indiquen la excepción legal concreta que aplican, a qué datos afecta y cuánto tiempo los conservarán, y borren el resto. En todo caso, confirmen que han dejado de usarlos para publicidad (art. 21.3 RGPD).','Si no lo corrigen, reclamaré ante la Agencia Española de Protección de Datos.',end]],
+ aepd:['Reclamación ante la AEPD',[`Reclamación contra: ${c?.n} (${x?.address||c?.e||'formulario web'})`,'Persona afectada: '+who,`El ${sent} solicité a la entidad ${ads?'que dejara de usar mis datos para publicidad (art. 21 RGPD)':'la supresión de mis datos y el cese de su uso publicitario (arts. 17 y 21 RGPD)'}. No he recibido una respuesta adecuada.`,'Solicito que se ordene a la entidad atender mis derechos.','Solicito que se valore la documentación aportada sobre el envío, la recepción y las respuestas.']]};
+ return{s:T[k][0],b:T[k][1].join('\n\n')};
+}
+// Los enlaces llevan los correos del usuario. Nombre, teléfono y persona representada van como marcadores.
+const publicAddresses=new Set([...Object.values(DIR),...C.map(c=>c.e)]);
+function links(k,list,mode){
+ const reply=k!=='first'&&k!=='remind';
+ if(!['first','remind','no','form','dni'].includes(k))throw Error('Tipo de enlace desconocido');
+ const t=letter(k,k==='first'?null:list[0],mode,true);
+ const addresses=list.map(c=>st(c)?.address??c.e);
+ const manual=addresses.some(e=>!publicAddresses.has(e));
+ const to=reply&&!manual?addresses[0]||'':'';
+ const b=reply||manual?'':addresses.join(',');
+ const g='https://mail.google.com/mail/?view=cm&fs=1'+(to?'&to='+enc(to):'')+
+  (b?'&bcc='+enc(b):'')+'&su='+enc(t.s)+'&body='+enc(t.b);
+ const m='mailto:'+to+'?'+(b?'bcc='+enc(b)+'&':'')+'subject='+enc(t.s)+'&body='+enc(t.b.replace(/\n/g,'\r\n'));
+ return {g,m,manual,t};
+}
+const gm=(email=ml())=>/@(gmail|googlemail)\.com$/i.test(email.trim());
+
+const todo=()=>every().filter(c=>!st(c)&&on(c)),brok=()=>todo().filter(c=>c.g!=='x'),mine=m=>todo().filter(c=>c.g==='x'&&c.e&&c.m===m),hand=()=>todo().filter(c=>c.g==='x'&&!c.e);
+// Correo que toca ahora: {m: modo, L: empresas}
+const job=()=>S.s===1?{m:'del',L:brok()}:mine('del').length?{m:'del',L:mine('del')}:{m:'ads',L:mine('ads')};
+const chip=(id,n,p,a)=>`<button data-a="${a}" data-i="${esc(id)}" id="c-${esc(id)}" aria-pressed="${p}">${p?'✓ ':''}${esc(n)}</button>`;
+const mailBox=()=>`<label>Tu correo<input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" value="${esc(S.p.correo)}"></label>
+ <p class="sm">Aparecerá en la carta y se guarda en este navegador para el seguimiento.</p>`;
+const caution='<p class="sm">Comprueba los destinatarios y tu cuenta de envío. Comparte solo los datos imprescindibles. Si representas a otra persona, acredita la representación por un canal seguro y evita enviar documentos a varios destinatarios.</p>';
+function recipients(j){
+ const list=j.L.slice(0,MAX);
+ return '<div class="box"><b>Destinatarios de este borrador ('+list.length+')</b>'+
+ list.map(c=>'<div>'+esc(c.n)+' · '+esc(c.e)+'<br><span class="sm">'+
+ (c.g==='x'?source(c):c.u?'Sin verificar en su web':'Directorio del proyecto')+'</span>'+
+ (c.g==='x'?'<button data-a="edit" data-i="'+esc(c.id)+'">Editar correo</button>':'')+'</div>').join('')+
+ (list.length<j.L.length?'<p>Quedan '+(j.L.length-list.length)+' para los siguientes borradores.</p>':'')+caution+'</div>';
+}
+const more=j=>`<div>${j.forms?'':`<details id="dl"><summary>Leer la carta</summary>
+ <div>
+ <pre id="let" tabindex="0"></pre></div>
+ </details>`}<details id="dn"><summary>Añadir mi nombre u otro dato (opcional)</summary>
+ <div>
+ <p class="sm">Marca lo que quieras completar después en tu correo. Nunca pongas tu DNI.</p><label>Otros correos tuyos<input id="otros" value="${esc(S.p.otros)}"></label>${[['nombre','Nombre'],['tel','Teléfono al que te llaman'],['repn','Si escribes por otra persona, su nombre']].map(([i,l])=>`<label class="row"><input type="checkbox" id="${i}" ${S.p[i]?.trim()?'checked':''}>${l} · ${markers[i]}</label>`).join('')}</div></details>${S.s===1?`<details id="db"><summary>Soy autónomo o tengo un cargo en una empresa</summary>
+ <div>
+ <p class="sm">Estas venden datos de empresas y contactos de trabajo. Toca las que quieras añadir.</p>
+ <div class="chips">${C.filter(c=>c.g==='b'&&!st(c)).map(c=>chip(c.id,c.n+(c.u?' · sin verificar':''),on(c),'tog')).join('')}</div></div>
+ </details>`:''}</div>`;
+function steps(j){const L=j.L.slice(0,MAX),t=letter('first',null,j.m),f=(n,a,txt,h)=>`<div class="fld"><div class="fh"><b>${n}</b><button data-a="${a}">Copiar</button></div>${h||''}<pre tabindex="0">${esc(txt)}</pre></div>`;
+ return`<h1 tabindex="-1">Copia tu borrador</h1><p class="lead">Crea un correo nuevo y pega estas tres partes.</p>${fillNotice}
+ ${f('A quién (CCO)','bcc',L.map(c=>c.e).join(', '),'<p class="sm">Pégalo en CCO o Bcc, no en Para, y las empresas no se verán entre ellas. Si te pide un destinatario en Para, pon tu correo.</p>')}
+ ${f('Asunto','sub',t.s)}${f('Contenido','body',t.b)}
+ <button class="main big" data-a="sent">Ya lo he enviado</button><div class="row"><a class="btn lnk" id="og">Abrir plantilla en Gmail${links("first",L,j.m).manual?" y pegar CCO a mano":""}</a></div>`}
+function sentAsk(j){if(!gm()||links('first',j.L.slice(0,MAX),j.m).manual)return steps(j);return`<h1 tabindex="-1">¿Has enviado el borrador?</h1><p class="lead">Se ha debido abrir un borrador con la carta escrita y ${pl(Math.min(MAX,j.L.length))} en copia oculta. Revísalo y completa los corchetes, si hay alguno.</p>
+ <button class="main big" data-a="sent">Sí, ya está enviado</button><div class="row"><button data-a="unopen">Todavía no</button></div>
+ <div>
+ <details id="dh"><summary>No se ha abierto nada</summary>
+ <div>
+ <p>Copia cada parte y pégala en un correo nuevo.</p>
+ <div class="row">
+ <button data-a="bcc">Direcciones, van en CCO</button>
+ <button data-a="sub">Asunto</button>
+ <button data-a="body">Carta</button>
+ <a class="btn" id="alt">Probar de otra forma</a></div>
+ </div></details></div>`}
+const source=o=>DIR[dom(o)]!==o.e?'añadido por ti':SEEN.has(dom(o))?'leído en su web':'de una lista pública';
+const src=o=>`<p class="sm">${o.e?`${esc(o.e)} · ${source(o)} · <a href="${esc(find(o))}">comprobar</a>`:FORM[dom(o)]?'Solo atiende por su web. Te damos el texto al final.':'No tenemos su correo. Al final te ayudamos a buscarlo.'}</p>`;
+const V={
+0(){const a=C.filter(c=>st(c)).length,b=S.x.filter(o=>st(o)).length,q=brok().length;
+ return`<h1 tabindex="-1">¿Qué quieres hacer?</h1><p class="lead">Te escribimos el correo. Tú solo lo revisas y lo envías.</p>
+ <button class="opt" data-a="to1"><i>${a&&!q?'✓':1}</i><b>Borrar mis datos de empresas que los venden</b><span>Terceros que recopilan información de personas y la venden. Quizá no los conozcas, pero pueden tener tus datos.</span>${a?`<em>Ya has escrito a ${a}</em>`:''}</button>
+ <button class="opt" data-a="to2"><i>${b?'✓':2}</i><b>Elegir empresas que conozco</b><span>Tiendas, viajes o apps. Pide que paren la publicidad o que borren tus datos.</span>${b?`<em>Ya has escrito a ${b}</em>`:''}</button>
+ <div class="box"><p><b>Recuerda: pide que borren tus datos solo donde no tengas cuenta o ya no la quieras.</b></p><p>Si tienes cuenta y la usas, pide solo que no te envíen publicidad. Si borran tus datos, puedes perderla.</p></div>
+ `},
+1(){const j=job();if(S.o&&j.L.length)return sentAsk(j);const q=C.filter(c=>c.g==='m'&&!st(c));
+ if(!C.some(c=>!st(c))&&!j.L.length)return`<h1 tabindex="-1">Ya has escrito a las que venden datos</h1><button class="main big" data-a="to2">Seguir con empresas que conozco</button>`;
+ return`<h1 tabindex="-1">Estas empresas recopilan datos de personas y los venden</h1><p class="lead">¿Quieres enviarles un correo para que borren los tuyos?</p>
+ <div>
+ <h2>Elige las empresas</h2>
+ <p>Si alguna no te conocía, sabrá tu dirección. Las marcadas con «sin verificar» están desactivadas por defecto. Comprueba sus datos antes de elegirlas.</p></div>
+ <div class="chips">${q.map(c=>chip(c.id,c.n+(c.u?' · sin verificar':''),on(c),'tog')).join('')}</div>
+ ${more(j)}${recipients(j)}${mailBox()}
+ <a class="btn main big" id="go" role="button" tabindex="0" aria-describedby="how"></a>
+ <p id="how"></p>`},
+2(){const has=d=>S.x.some(o=>dom(o)===d&&!st(o)&&!o.off),n=S.x.filter(o=>!st(o)&&!o.off),mio=S.g&&S.x.filter(o=>!st(o)),other=n.filter(o=>!POP.some(p=>p[1]===dom(o)));
+ return`<h1 tabindex="-1">${mio?'Estas empresas te escriben':'¿Qué empresas te escriben?'}</h1>
+ <p class="lead">${mio?`Hemos encontrado ${mio.length}. Quita las que no quieras tocar, como tu banco o tu médico.`:'Toca las que te mandan correos o tienen tus datos.'}</p>${mio?`<div class="row">
+ <button data-a="${n.length?'none':'allx'}">${n.length?'Quitar todas':'Marcar todas'}</button>
+ <button data-a="pops">Volver a las marcas conocidas</button></div>
+ <div class="chips">${mio.map(o=>chip(dom(o),o.n+' · '+dom(o),!o.off,'pop')).join('')}</div>`:`<div class="chips">${POP.filter(([,d])=>!S.c['x_'+d]).map(([a,d])=>chip(d,a,has(d),'pop')).join('')}${other.map(o=>chip(dom(o),o.n,true,'pop')).join('')}</div>`}
+ <form id="fo" class="row" style="flex-wrap:nowrap"><input id="web" aria-label="Web de otra empresa" placeholder="Otra: tienda.com" autocapitalize="none"><button>Añadir</button></form>
+ <div class="stick"><button class="main big" data-a="${n.length?'to3':'pick0'}">${n.length?'Continuar con '+pl(n.length):'Elige al menos una empresa'}</button></div>
+ <div>
+ <details id="dg"><summary>Buscar con Gmail (ordenador)</summary>
+ <div>
+ <p>Revisa hasta 1.000 conversaciones coincidentes del último año. Puede incluir respuestas tuyas, confundir dominios u omitir empresas. Verifica cada web y destinatario. El registro de Google puede contener datos personales.</p>
+ <p><b>1.</b> Copia el script y pégalo en un proyecto nuevo de Google, borrando lo que haya.</p>
+ <div class="row">
+ <button data-a="scr">Copiar el script</button>
+ <a class="btn" href="https://script.google.com/home/projects/create">Abrir Google Script</a></div>
+ <p><b>2.</b> Pulsa <b>Guardar</b> y <b>Ejecutar</b>. Google avisará de que la app no está verificada, porque la acabas de crear tú: revisa el código antes de autorizarlo. Pide permiso para todo tu correo, pero este código consulta fechas y remitentes tras buscar conversaciones.</p>
+ <label><span><b>3.</b> Pega aquí la lista que sale abajo</span><textarea id="paste" rows="5" placeholder="Tienda Ejemplo | tienda.com"></textarea></label>
+ <div class="row">
+ <button class="main" data-a="add">Añadir la lista</button></div>
+ <p class="sm">Al terminar, borra el proyecto y <a href="https://myaccount.google.com/connections">quita el permiso</a>.</p></div>
+ </details></div>`},
+3(){const n=S.x.filter(o=>!st(o)&&!o.off),a=n.filter(o=>S.k[o.id]).length;
+ return`<h1 tabindex="-1">¿Tienes cuenta y la usas?</h1><div class="box"><p><b>Sí:</b> pedimos que paren la publicidad. Tu cuenta sigue igual.</p><p><b>No:</b> pedimos que borren tus datos. Si aún tenías cuenta, puedes perderla.</p></div>
+ ${n.length>3?'<div class="row"><button data-a="allyes">Sí en todas</button></div>':''}<div>${n.map(o=>{const k=S.k[o.id]?o.m:'';return`<div class="q"><b>${esc(o.n)}</b>
+ <div class="yn" role="group" aria-label="¿Tienes cuenta en ${esc(o.n)} y la usas?">
+ <button id="y-${esc(o.id)}" data-a="yes" data-i="${esc(o.id)}" aria-pressed="${k==='ads'}">Sí</button>
+ <button id="n-${esc(o.id)}" data-a="no" data-i="${esc(o.id)}" aria-pressed="${k==='del'}">No</button></div>${k?`<p style="grid-column:1/-1">${k==='ads'?'Pediremos que paren la publicidad.':'Pediremos que <b>borren tus datos</b>.'}</p>`:''}${src(o)}</div>`}).join('')}</div>
+ <div class="stick">
+ <button class="main big" data-a="to4">${a?'Continuar':'Seguir sin escribirles'}</button></div>
+ <p class="sm">${n.length-a?`A ${n.length-a===1?'la que dejes':'las '+(n.length-a)+' que dejes'} sin contestar no les escribiremos. `:''}Si dudas, elige «Sí».</p>`},
+4(){const j=job();if(j.L.length){if(S.o)return sentAsk(j);const del=j.m==='del';
+ return`<h1 tabindex="-1">${del?'Pide que borren tus datos':'Pide que paren la publicidad'}</h1>
+ <p class="lead">${del?`A ${pl(j.L.length)} donde no tienes cuenta o ya no la quieres:`:`A ${pl(j.L.length)} donde tienes cuenta. Solo pedimos parar la publicidad.`}</p>${recipients(j)}${mailBox()}<a class="btn main big" id="go" role="button" tabindex="0" aria-describedby="how"></a>
+ <p id="how"></p>${del&&mine('ads').length?`<p class="sm">Después haremos otro correo para ${pl(mine('ads').length)} donde tienes cuenta.</p>`:''}${more(j)}`}
+ const h=hand(),forms=h.filter(o=>FORM[dom(o)]);
+ return `<h1 tabindex="-1">${pl(h.length,'empresa va','empresas van')} aparte</h1>
+ <p>No tenemos un correo para escribirles.</p>
+ ${forms.length?mailBox()+more({forms:true})+caution:''}
+ ${h.map(o=>`<div class="box"><b>${esc(o.n)} · ${o.m==='ads'?'Parar publicidad':'Borrar datos'}</b>
+ ${FORM[dom(o)]?`<p>Sustituye los campos entre corchetes al pegar el texto en su web.</p>
+ <pre data-preview="${o.m}"></pre>
+ <div class="row">
+ <button class="main" data-a="txt" data-i="${esc(o.id)}">Copiar texto</button>
+ <a class="btn" href="${esc(FORM[dom(o)])}">Abrir su web</a>
+ <button data-a="did" data-i="${esc(o.id)}">Ya lo he enviado</button></div>`:
+ `<p>
+ <a href="${esc(find(o))}">Busca su correo de privacidad</a> y pégalo aquí.</p>
+ <input id="m-${esc(o.id)}" aria-label="Correo de privacidad de ${esc(o.n)}" placeholder="privacidad@…">
+ <button data-a="assign" data-i="${esc(o.id)}">Guardar dirección</button>`}</div>`).join('')}
+ <button class="big" data-a="to5">Dejarlo para después</button>`},
+5(){const W=every().filter(c=>st(c)?.s==='sent'),L=W.filter(late),dn=every().filter(c=>st(c)?.s==='done').length,b=brok().length,h=hand().length;
+ const next=W.length?new Date(W.reduce((min,c)=>Math.min(min,+deadline(st(c))),Infinity)):null;
+ return`<h1 tabindex="-1">${L.length?pl(L.length,'solicitud por revisar','solicitudes por revisar'):W.length?'Pedido. Ahora les toca contestar':dn?'Todas han contestado':'Todavía no has enviado nada'}</h1>${W.length||dn?'':'<p class="lead">Cuando envíes un correo, aquí verás hasta cuándo tienen para contestar.</p>'}
+ ${W.length?`<p>El plazo habitual es un mes desde la recepción. Si no consta, estimamos desde el envío. Comprueba los días inhábiles antes de reclamar. Por complejidad o número de solicitudes pueden ampliarlo hasta dos meses más si te informan y lo justifican dentro del primer mes.</p>
+ <p>En «Me han contestado» puedes anotar la recepción o una prórroga. Si copias un texto, revisa los datos guardados y completa los campos entre corchetes antes de enviarlo.</p>
+ ${L.length?'<p>Revisa si han contestado antes de enviar recordatorios. Para los formularios, copia el texto y vuelve a su web.</p>'+reminders():'<p>Próximo vencimiento estimado <b>'+fd(next)+'</b></p>'}`:''}
+ <details><summary>Pruebas y reclamaciones en España</summary>
+ <div>
+ <p>Guarda el original enviado, destinatarios en CCO, cabeceras, justificante de recepción y respuestas. En formularios guarda el resguardo. Este registro local no acredita la entrega.</p>
+ <p>Si no responden en plazo o rechazan tu solicitud, revisa la vía de reclamación ante la autoridad competente. El recordatorio es opcional. Para publicidad posterior conserva los mensajes completos con cabeceras o las fechas y números de las llamadas.</p>
+ <p>La supresión puede exigir bloquear ciertos datos para atender responsabilidades legales. Pueden conservar lo mínimo necesario para respetar tu oposición.</p>
+ <a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos">Ejercicio de derechos · AEPD</a>
+ <a href="https://www.aepd.es/areas-de-actuacion/publicidad-no-deseada">Pruebas según el canal · AEPD</a></div>
+ </details>
+ ${b?`<div class="box">
+ <p>Aún puedes escribir a las empresas que venden datos.</p>
+ <div class="row">
+ <button class="main" data-a="to1">Escribirles ahora</button></div>
+ </div>`:''}${h?`<div class="row">
+ <button data-a="to4">Ver ${pl(h,'pendiente','pendientes')}</button></div>`:''}
+ <div class="box"><b>Último paso: apúntate a las listas contra la publicidad</b>
+ <p>Son gratuitas. Deja pasar dos meses desde la inscripción. Si diste permiso a una empresa, retíralo directamente. Estas listas no impiden todos los contactos.</p>
+ <div class="row">
+ <a class="btn" href="https://www.listarobinson.es/">Lista Robinson</a>
+ <a class="btn" href="https://listastoppublicidad.com/es/home">Lista Stop Publicidad</a></div>
+ </div>
+ ${W.length+dn?`<details id="dw"><summary>A quién has escrito (${W.length+dn})</summary>
+ <div>${every().filter(c=>st(c)).map(c=>`<div class="q"><b>${esc(c.n)}</b><span>${st(c).s==='done'?'✓ Resuelta':late(c)?'Revisar plazo':'Esperando'}</span>
+ <p class="sm">${st(c).m==='ads'?'Parar la publicidad':c.g==='x'||c.g==='m'||c.g==='b'?'Borrar mis datos':''} · enviado el ${fd(D(st(c).d))}${st(c).s==='sent'?' · estimación '+fd(deadline(st(c)))+(st(c).ext?' (prórroga)':''):''}</p></div>`).join('')}</div></details>`:''}<div class="row">
+ <button data-a="to2">Añadir más empresas</button>${W.length?'<button data-a="undo">Deshacer último registro pendiente</button>':''}</div>
+ <div>${W.length?`<details id="dr"><summary>Me han contestado</summary>
+ <div>
+ <label>Empresa<select id="who">${W.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('')}</select></label>
+ <label>Qué dicen<select id="say"><option value="ok">Ya está hecho, o no tienen nada</option><option value="dates">Anotar recepción o prórroga</option><option value="dni">Me piden el DNI</option><option value="form">Me mandan a un formulario</option><option value="no">Se niegan</option><option value="aepd">Quiero reclamar ante la AEPD</option></select></label>
+ <div id="ans" class="scr" style="gap:14px"></div>
+ </div></details>`:''}<details id="dm"><summary>Otras ayudas</summary>
+ <div>
+ <p>
+ <a href="https://beleader.com/es/baja">BeLeader</a> también vende datos, pero solo atiende en su web. <a href="https://soluciones.equifax.es/consumidores/">ASNEF</a> y <a href="https://portaldelconsumidor.experian.es/">BADEXCUG</a> son ficheros de deudas.</p>
+ <p>
+ <a href="https://policies.google.com/faq?hl=es-ES">Quitar resultados de Google</a> · <a href="https://www.aepd.es/canalprioritario">Canal prioritario de la AEPD</a> · AEPD: 900 293 183</p></div>
+ </details></div>`}};
+function live(){const j=job(),a=$('go'),L=j.L.slice(0,MAX),t=letter('first',null,j.m),l=links('first',L,j.m);
+ document.querySelectorAll('[data-preview]').forEach(el=>el.textContent=ready()?letter('first',null,el.dataset.preview).b:'Escribe tu correo para ver el texto.');
+ if(a){a.textContent=L.length?`${S.s===1?'Sí, crear':'Crear'} un borrador para ${pl(L.length)}`:'Elige al menos una empresa';$('how').innerHTML=L.length?`${gm()||!ready()?`Al pulsar, ${gm()&&!l.manual?'se abrirá Gmail con':'tendrás'} un <b>borrador ya escrito</b>`:`Al pulsar, verás el <b>borrador ya escrito</b>, listo para copiar en tu correo,`} para ${L.length===1?'esta empresa':'estas '+L.length+' empresas'}. No se envía nada hasta que tú pulses <b>Enviar</b>.`:'';if(L.length)$('how').innerHTML+=fillNotice+(l.manual?'<b>Hay direcciones añadidas a mano. Copia la lista completa en CCO antes de enviar.</b>':'');
+ ready()&&L.length&&gm()&&!l.manual?a.href=l.g:a.removeAttribute('href')}
+ if($('og'))$('og').href=l.g
+ if($('alt'))$('alt').href=gm()?l.m:l.g;if($('let'))$('let').textContent=`Asunto: ${t.s}\n\n${gm()||l.manual?l.t.b:t.b}`;return{j,L,t}}
+function answer(){
+ if(!$('who'))return;
+ const c=every().find(i=>i.id===$('who').value),x=st(c),k=$('say').value;
+ if(k==='dates'){
+  $('ans').innerHTML=`<label>Recepción confirmada (opcional)<input type="date" id="received" min="${x.d}" max="${today()}" value="${x.received||''}"></label>
+   <label><input id="ext" type="checkbox" ${x.ext?'checked':''}> Prórroga justificada comunicada en plazo (estimar el máximo de tres meses en total)</label>
+   <button data-a="dates">Guardar fechas</button>`;
+  return;
+ }
+ const t=k!=='ok'&&letter(k,c),address=x.address??c.e;
+ const link=address&&k!=='ok'&&k!=='aepd'?links(k,[c]):null;
+ $('ans').innerHTML=k==='ok'?'<div class="row"><button class="main" data-a="done">Marcar como resuelta</button></div>':`${link?fillNotice:''}${link?.manual?'<p>Pega la dirección de la empresa en Para.</p>':''}${k==='aepd'?'<p>Completa los hechos y adjunta las pruebas en la sede electrónica. No se envía nada desde aquí.</p>':''}<pre tabindex="0">${esc(t.s+'\n\n'+t.b)}</pre>
+ <div class="row">${k==='aepd'||address?`<a class="btn main" href="${esc(k==='aepd'?'https://sedeaepd.gob.es/':link[gm(x.identity?.correo)?'g':'m'])}">${k==='aepd'?'Abrir la AEPD':gm(x.identity?.correo)?'Crear respuesta':'Abrir en mi app'}</a>`:''}${k!=='aepd'&&address&&(link?.manual||!gm(x.identity?.correo))?'<button data-a="anse">Copiar su dirección</button>':''}<button data-a="ansc">Copiar</button></div>`}
+const HN=['inicio','venden-datos','empresas','cuentas','correo','solicitudes'];
+addEventListener('hashchange',()=>{const n=HN.indexOf(location.hash.slice(1));if(n>=0&&n!==S.s){S.s=n;S.o=false;draw(true)}});
+function draw(top){const op=[...document.querySelectorAll('#app details[open]')].map(d=>d.id),f=document.activeElement?.id;
+ if(S.s===3&&!S.x.some(o=>!st(o)&&!o.off))S.s=4;if(S.s===4&&!job().L.length&&!hand().length)S.s=5;
+ $('app').innerHTML=V[S.s]();$('bar').hidden=S.s<2||S.s>4;[...$('bar').children].forEach((e,i)=>e.className=i<S.s-1?'on':'');$('stp').hidden=$('bar').hidden;$('stp').textContent=`Paso ${S.s-1} de 3`;$('bar').setAttribute('aria-hidden','true');
+ $('nb').hidden=S.s===0;$('ask').hidden=true;for(const[i,k]of[['nh',0],['ns',5]])S.s===k?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');live();answer();save();const hs='#'+HN[S.s];if(location.hash!==hs)try{top?location.hash=hs:location.replace(hs)}catch{}
+ if(top){scrollTo(0,0);$('app').querySelector('h1')?.focus({preventScroll:true})}else{op.forEach(i=>{if($(i))$(i).open=true});if(f)$(f)?.focus({preventScroll:true})}}
+let tm;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),3200)};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m||'Copiado');return true}catch{toast('No se pudo copiar. Selecciona el texto a mano.')}};
+const go=n=>{S.s=n;S.o=false;draw(true)};
+function addX(d,n){const e=Object.hasOwn(DIR,d)?DIR[d]:'',id='x_'+d;const old=S.x.find(o=>o.id===id);if(old?.off&&!st(old)){delete old.off;return 1}if(old||C.some(c=>c.e.toLowerCase().endsWith('@'+d))||(e&&all().some(c=>c.e.toLowerCase()===e.toLowerCase())))return 0;S.x.push({id,n:n||d,e,m:'ads'});S.k[id]=false;return 1}
+function parse(txt){let n=0;txt.split(/[\n;]+/).forEach(l=>{l=l.trim().replace(/^\d{1,2}:\d\d:\d\d.*?(Información|Info|Aviso|Notice)\s*/,'');const h=(l.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}(?=[\/\s>]|$)/gi)||[]).at(-1)?.toLowerCase();if(!h||/^(gmail|googlemail|hotmail|outlook|live|yahoo|icloud)\./.test(h))return;const p=h.split('.'),d=p.slice(p.length>2&&/^(com|co|org|gob|edu|net)$/.test(p.at(-2))?-3:-2).join('.');
+ n+=addX(d,(l.includes('|')?l.split('|')[0]:'').replace(/"/g,'').replace(/^\S*@\S*$/,'').trim().slice(0,100))});return n}
+function record(list,mode){
+ const batch=1+Object.values(S.c).reduce((max,x)=>Math.max(max,x.batch||0),0);
+ const identity={correo:ml(),nombre:S.p.nombre||'',repn:S.p.repn||''};
+ for(const c of list) S.c[c.id]={s:'sent',d:today(),m:mode,batch,identity,address:c.e};
+}
+function lastPending(){
+ const entries=every().filter(c=>st(c)?.s==='sent');
+ entries.sort((a,b)=>(st(b).batch||0)-(st(a).batch||0)||st(b).d.localeCompare(st(a).d));
+ const last=entries[0];
+ return last&&st(last).batch?entries.filter(c=>st(c).batch===st(last).batch):entries.slice(0,1);
+}
+function groups(){
+ const batches=new Map();
+ for(const c of every().filter(late)){
+  const x=st(c),address=x.address??c.e;
+  const key=JSON.stringify([x.d,x.identity,x.m,x.batch,address?'mail':c.id]);
+  if(!batches.has(key))batches.set(key,[]);
+  batches.get(key).push({...c,e:address});
+ }
+ const result=[];
+ for(const items of batches.values()){
+  for(let i=0;i<items.length;i+=MAX)result.push(items.slice(i,i+MAX));
+ }
+ return result;
+}
+const reminder=i=>groups().find(list=>list[0].id===i);
+function reminders(){
+ return groups().map(list=>{
+  const c=list[0],x=st(c),email=x.identity?.correo??ml(),t=letter('remind',c);
+  const addresses=list.map(o=>o.e),link=links('remind',list);
+  return `<details id="rem-${esc(c.id)}"><summary>${fd(D(x.d))} · ${pl(list.length)} · ${esc(c.n)}</summary>
+  <div><p>${list.map(o=>esc(o.n)).join(', ')}</p>
+  ${c.e?'<p>CCO · '+esc(addresses.join(', '))+'</p>':''}
+  <pre>${esc(t.s+'\n\n'+t.b)}</pre>
+  ${c.e?`<button data-a="rb" data-i="${esc(c.id)}">Copiar direcciones (CCO)</button>
+   ${gm(email)?fillNotice+(link.manual?'<p>Pega la lista completa en CCO.</p>':'')+'<a class="btn" href="'+esc(link.g)+'">Crear recordatorio en Gmail</a>':''}`:
+   FORM[dom(c)]?'<a class="btn" href="'+esc(FORM[dom(c)])+'">Abrir su web</a>':''}
+  <button data-a="rt" data-i="${esc(c.id)}">Copiar recordatorio</button></div>
+ </details>`;
+ }).join('');
+}
+function requireEmail(){
+ if(ready())return true;
+ toast('Escribe un correo válido.');
+ $('correo')?.focus();
+ return false;
+}
+function setAddress(id,value){
+ if(value===null)return;
+ const v=value.trim(),o=S.x.find(item=>item.id===id);
+ if(!MAIL.test(v)||/no[-_.]?reply/i.test(v))return toast('Comprueba el correo de privacidad.');
+ if(all().some(c=>c.id!==id&&c.e.toLowerCase()===v.toLowerCase()))return toast('Ya tienes esa dirección en tu lista.');
+ o.e=v;
+ S.o=false;
+ draw(true);
+}
+const A={
+ dates:()=>{
+  const x=S.c[$('who').value],input=$('received');
+  if(!input.reportValidity())return;
+  x.received=input.value;
+  x.ext=$('ext').checked;
+  draw();
+ },
+ edit:id=>setAddress(id,prompt('Correo de privacidad publicado por la empresa',S.x.find(o=>o.id===id).e)),
+ assign:id=>setAddress(id,$('m-'+id).value),
+ rb:i=>copy(reminder(i).map(c=>c.e).join(', '),'Pégalas en CCO, no en Para.'),
+ rt:i=>{const t=letter('remind',reminder(i)[0]);copy(t.s+'\n\n'+t.b)},
+ anse:()=>{const c=every().find(c=>c.id===$('who').value);copy(st(c).address??c.e)},
+ to0:()=>go(0),to1:()=>go(1),to2:()=>go(2),to3:()=>go(S.x.some(o=>!st(o)&&!o.off)?3:5),pick0:()=>toast('Toca una empresa o escribe su web.'),none:()=>{S.x.forEach(o=>{if(!st(o)){o.off=true;S.k[o.id]=false}});draw()},allx:()=>{S.x.forEach(o=>delete o.off);draw()},pops:()=>{S.g=false;draw(true)},to4:()=>go(4),to5:()=>go(5),
+ tog:i=>{const c=C.find(c=>c.id===i);S.k[i]=!on(c);draw()},
+ pop:i=>{const id='x_'+i;const x=S.x.find(o=>o.id===id);if(x&&(S.g||x.off)){x.off=!x.off;S.k[id]=false}else if(x){S.x=S.x.filter(o=>o.id!==id);delete S.k[id]}else if(!addX(i,POP.find(p=>p[1]===i)?.[0]))toast('Esa ya está en tu lista.');draw()},
+ yes:i=>pick(i,'ads'),no:i=>pick(i,'del'),allyes:()=>{S.x.filter(o=>!st(o)&&!o.off).forEach(o=>{o.m='ads';S.k[o.id]=true});draw()},
+ unopen:()=>{S.o=false;draw(true)},sent:()=>{const{j,L}=live();record(L,j.m);S.o=false;if(S.s===1&&!brok().length)S.s=0;draw(true);toast('Anotado. Guarda el justificante de recepción.')},
+ bcc:()=>copy(live().L.map(c=>c.e).join(', '),'Copiadas. Pégalas en CCO, no en Para.'),sub:()=>copy(live().t.s),body:()=>copy(live().t.b),
+ scr:()=>copy(SCRIPT,'Script copiado. Pégalo en Google Script.'),add:()=>{const n=parse($('paste').value);if(n){S.g=true;draw(true)}toast(n?`${pl(n,'empresa añadida','empresas añadidas')}.`:'No veo empresas nuevas en esa lista.')},
+ txt:i=>requireEmail()&&copy(letter('first',null,S.x.find(o=>o.id===i).m).b),
+ did:i=>{
+  if(!requireEmail())return;
+  const o=S.x.find(o=>o.id===i);
+  record([o],o.m);
+  draw(!hand().length);
+ },
+ done:()=>{S.c[$('who').value].s='done';draw();toast('Resuelta.')},ansc:()=>{const t=letter($('say').value,every().find(i=>i.id===$('who').value));copy(t.s+'\n\n'+t.b)},
+ undo:()=>{
+  const list=lastPending();
+  if(!list.length||!confirm('¿Quitar del registro '+list.map(c=>c.n).join(', ')+'? Esto no cancela los mensajes ya enviados.'))return;
+  list.forEach(c=>{delete S.c[c.id];S.k[c.id]=true});
+  go(list[0].g==='x'?3:1);
+  toast('Vuelven a estar pendientes.');
+ }
+};
+const pick=(i,m)=>{const o=S.x.find(o=>o.id===i),same=S.k[i]&&o.m===m;o.m=m;S.k[i]=!same;draw()};
+$('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const x=A[b.dataset.a](b.dataset.i);if(b.closest('.fh')&&x?.then)x.then(k=>{if(k)b.textContent='✓ Copiado'});return}if(e.target.closest('#go')){if(!$('go').hasAttribute('href')){if(!live().L.length)return toast('Elige al menos una empresa.');if(ready()){S.o=true;return draw(true)}toast(ml()?'Revisa tu correo: parece que falta algo.':'Escribe primero tu correo.');return $('correo').focus()}const screen=S.s,href=$('go').href;
+ setTimeout(()=>{
+  if(screen===S.s&&$('go')?.href===href){S.o=true;draw(true)}
+ },0)}});
+$('app').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('go')&&(e.target.id==='go'&&!e.target.hasAttribute('href')||e.target.id==='correo'))$('go').click()});
+$('app').addEventListener('input',e=>{if(F.includes(e.target.id)){const id=e.target.id;
+ S.p[id]=id==='correo'||id==='otros'?e.target.value:e.target.checked?markers[id]:'';
+ save();live()}});
+$('app').addEventListener('submit',e=>{e.preventDefault();const n=parse($('web').value);if(n){draw();$('web').focus()}else toast('Escribe su web, por ejemplo tienda.com')});
+$('app').addEventListener('change',e=>{const t=e.target;if(t.id==='who'||t.id==='say')answer();});
+const back=()=>{if(S.o){S.o=false;return draw(true)}if(S.s===4)return go(S.x.some(o=>!st(o)&&!o.off)?3:2);go(S.s===3?2:0)};
+const shut=()=>{$('ask').hidden=true;$('nr').focus()};
+$('nb').onclick=back;$('nh').onclick=()=>go(0);$('ns').onclick=()=>go(5);
+$('nr').onclick=()=>{const sent=Object.keys(S.c).length;$('ask').innerHTML=`<b id="askt">¿Empezar de nuevo?</b>
+ <p>Se borran las empresas que has elegido.${sent?' Puedes conservar el registro de lo que ya has enviado, incluidos los nombres y correos asociados, para no perder los plazos.':''}</p>
+ <div class="row">${sent?'<button class="main" data-r="keep">Sí, y conservar lo enviado</button><button data-r="all">Sí, borrar todo</button>':'<button class="main" data-r="all">Sí, empezar de nuevo</button>'}<button data-r="no">Cancelar</button></div>`;$('ask').hidden=false;scrollTo(0,0);$('ask').querySelector('button').focus()};
+$('ask').onclick=e=>{const a=e.target.dataset?.r;if(!a)return;if(a==='no')return shut();const o=S;
+ if(unreadable&&!confirm('¿Descartar el historial que no se ha podido leer?'))return;
+ unreadable=false;
+ S=fresh();if(a==='keep'){S.c=o.c;S.x=o.x.filter(x=>o.c[x.id]);S.x.forEach(x=>S.k[x.id]=true);S.p.correo=o.p.correo}$('ask').hidden=true;$('about').open=false;draw(true);if(!storageFailed)toast(a==='keep'?'Empezamos de nuevo. Lo enviado sigue en Mis solicitudes.':'Todo borrado. Empezamos de nuevo.')};
+$('ask').onkeydown=e=>{if(e.key==='Escape')shut()};
+const isDate=s=>{
+ if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return false;
+ const d=D(s);
+ return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')===s.split('-').map(Number).join('-');
+};
+const valid=o=>{if(!o?.p||!o.c)return null;const r=fresh();F.forEach(i=>{if(typeof o.p[i]==='string')r.p[i]=o.p[i]});if(o.p.rep===false)r.p.repn='';
+ (Array.isArray(o.x)?o.x:[]).forEach(i=>{if(typeof i?.id==='string'&&/^x_[\w.-]+$/.test(i.id)&&typeof i.n==='string')r.x.push({id:i.id,n:i.n.slice(0,120),e:typeof i.e==='string'&&MAIL.test(i.e)?i.e:!o.c[i.id]&&Object.hasOwn(DIR,i.id.slice(2))?DIR[i.id.slice(2)]:'',m:i.m==='del'?'del':'ads',...(i.off===true&&{off:true})})});r.g=o.g===true;
+ [...r.x,...C].forEach(({id})=>{
+  if(typeof o.k?.[id]==='boolean')r.k[id]=o.k[id];
+  const x=o.c[id];
+  if(!x||!isDate(x.d))return;
+  const item=r.c[id]={s:['done','none'].includes(x.s)?'done':'sent',d:x.d,m:x.m==='ads'?'ads':'del'};
+  if(Number.isSafeInteger(x.batch)&&x.batch>0)item.batch=x.batch;
+  if(typeof x.address==='string'&&(!x.address||MAIL.test(x.address)))item.address=x.address;
+  if(isDate(x.received)&&x.received>=x.d)item.received=x.received;
+  if(x.ext===true)item.ext=true;
+  const p=x.identity;
+  if(typeof p?.correo==='string'&&MAIL.test(p.correo)){
+   item.identity={correo:p.correo,nombre:typeof p.nombre==='string'?p.nombre:'',repn:typeof p.repn==='string'?p.repn:''};
+  }
+ });
+ r.o=o.o===true;r.s=[0,1,2,3,4,5].includes(o.s)?o.s:Object.keys(r.c).length?5:0;return r};
+function start(data){
+ let previous=valid(data?.S);
+ if(!previous){
+  try{
+   const raw=localStorage.getItem(KEY);
+   if(raw!==null){
+    previous=valid(JSON.parse(raw));
+    unreadable=!previous;
+   }
+  }catch{unreadable=true}
+ }
+ if(previous)S=previous;
+ if(S.s!==5&&every().some(late)){
+  S.s=5;
+  S.o=false;
+ }
+ draw();
+}
+start();
+}
+</script></body></html>
