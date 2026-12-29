@@ -24,6 +24,7 @@ Web estática en español para residentes en España. Redacta correos RGPD para 
 
 1. Repositorio público y GitHub Pages desde `main`, carpeta raíz.
 2. Probar con un Gmail real el script y el envío. Solo se ha probado con datos inventados.
-3. Sacar el enlace del formulario de privacidad de eDreams (`edreams.es`) y añadirlo a `FORM`. No usar dpo@edreamsodigeo.com: viene de su política de 2018.
-4. Comprobar en https://www.iberinform.es/gdpr el correo de Iberinform. El 29/12/2026 la web daba error de servidor.
-5. Fase 2, sin empezar: lista compartida con búsqueda automática, límite diario global y por usuario, y cola. Solo guardaría datos de empresas.
+3. Volver a mirar https://www.iberinform.es/gdpr cuando funcione. El 29/12/2026 daba error de servidor. El correo de Iberinform viene de la Cámara de Valencia.
+4. Confirmar en su web los correos de Amazon, Airbnb, AliExpress, Duolingo, Twitch y ASOS.
+5. Repetir la revisión de direcciones cada 3 o 6 meses. En eDreams no usar dpo@edreamsodigeo.com: viene de su política de 2018.
+6. Fase 2, sin empezar: lista compartida con búsqueda automática, límite diario global y por usuario, y cola. Solo guardaría datos de empresas.
