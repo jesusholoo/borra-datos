@@ -24,6 +24,6 @@ Web estática en español para residentes en España. Redacta correos RGPD para 
 
 1. Repositorio público y GitHub Pages desde `main`, carpeta raíz.
 2. Probar con un Gmail real el script y el envío. Solo se ha probado con datos inventados.
-3. Buscar correos de Mercadona, Decathlon, Just Eat, Privalia y eDreams.
-4. Comprobar en su web los correos de Datacentric, SMSpubli, Nodo Norte y Zinkdirect.
+3. Sacar el enlace del formulario de privacidad de eDreams (`edreams.es`) y añadirlo a `FORM`. No usar dpo@edreamsodigeo.com: viene de su política de 2018.
+4. Comprobar en https://www.iberinform.es/gdpr el correo de Iberinform. El 29/12/2026 la web daba error de servidor.
 5. Fase 2, sin empezar: lista compartida con búsqueda automática, límite diario global y por usuario, y cola. Solo guardaría datos de empresas.
